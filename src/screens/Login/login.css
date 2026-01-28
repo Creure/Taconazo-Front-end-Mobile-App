@@ -1,146 +1,66 @@
-/* =========================
-   THEME VARIABLES
-   ========================= */
-
-:root {
-  --bg-gradient-start: #0e0e0e;
-  --bg-gradient-end: #1a1a1a;
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --input-bg: #1f1f1f;
-  --input-border: #333;
-  --accent-color: #e6007e;
-  --card-bg: transparent;
-}
-
-[data-theme="light"] {
-  --bg-gradient-start: #f7f7f7;
-  --bg-gradient-end: #ffffff;
-  --text-primary: #111111;
-  --text-secondary: rgba(0, 0, 0, 0.6);
-  --input-bg: #ffffff;
-  --input-border: #ddd;
-  --accent-color: #e6007e;
-  --card-bg: transparent;
-}
-
-/* =========================
-   LOGIN LAYOUT
-   ========================= */
-
 .login-container {
   min-height: 100vh;
-  background: linear-gradient(
-    180deg,
-    var(--bg-gradient-start),
-    var(--bg-gradient-end)
-  );
+  background-color: #ffffff;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 24px;
-  color: var(--text-primary);
   font-family: system-ui, -apple-system, BlinkMacSystemFont;
+}
+
+.login-image-wrapper {
   position: relative;
+  width: 100%;
+  height: 38vh;
+  overflow: visible; /* allow logo to overflow */
 }
 
-/* =========================
-   THEME TOGGLE BUTTON
-   ========================= */
+.login-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-.theme-toggle {
+/* Logo overlay */
+.login-logo-overlay {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  background: none;
-  border: 1px solid var(--input-border);
-  border-radius: 999px;
-  padding: 8px 14px;
-  color: var(--text-primary);
-  font-size: 13px;
-  cursor: pointer;
-}
-
-/* =========================
-   HEADER
-   ========================= */
-
-.login-header {
-  text-align: center;
-  margin-bottom: 32px;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
 }
 
 .login-logo {
-  width: 96px;
-  height: 96px;
-  margin-bottom: 12px;
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background-color: #ffffff;
+  padding: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Content */
+.login-content {
+  padding: 56px 24px 24px;
+  text-align: center;
 }
 
 .login-title {
-  font-size: 32px;
+  font-size: 26px;
   font-weight: 700;
-  margin: 0;
-  color: var(--accent-color);
+  margin-bottom: 8px;
+  color: #111111;
 }
 
 .login-subtitle {
   font-size: 14px;
-  color: var(--text-secondary);
+  color: #666666;
+  margin-bottom: 28px;
 }
 
-/* =========================
-   FORM
-   ========================= */
-
-.login-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.login-input {
-  background-color: var(--input-bg);
-  border: 1px solid var(--input-border);
-  border-radius: 12px;
-  padding: 14px;
-  font-size: 15px;
-  color: var(--text-primary);
-}
-
-.login-input::placeholder {
-  color: var(--text-secondary);
-}
-
-.login-button {
-  margin-top: 10px;
-  background-color: var(--accent-color);
-  border: none;
-  border-radius: 14px;
-  padding: 14px;
-  font-size: 16px;
-  font-weight: 600;
-  color: white;
-}
-
-/* =========================
-   DIVIDER
-   ========================= */
-
-.login-divider {
-  text-align: center;
-  margin: 28px 0 16px;
-  font-size: 13px;
-  opacity: 0.6;
-}
-
-/* =========================
-   SOCIAL LOGIN
-   ========================= */
-
+/* Social buttons */
 .login-social {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .social-button {
@@ -148,45 +68,41 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  border-radius: 14px;
   padding: 14px;
+  border-radius: 14px;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   border: none;
+  cursor: pointer;
 }
 
+/* Google */
 .social-button.google {
   background-color: #ffffff;
   color: #000000;
+  border: 1px solid #dddddd;
 }
 
-.social-button.apple {
-  background-color: #000000;
+/* Facebook */
+.social-button.facebook {
+  background-color: #1877f2;
   color: #ffffff;
-  border: 1px solid #333;
 }
-
-.icon {
-  display: flex;
-  align-items: center;
-}
-
-/* =========================
-   FOOTER
-   ========================= */
-
+/* Footer */
 .login-footer {
-  margin-top: 28px;
+  margin-top: auto; /* clave para empujarlo abajo */
+  padding: 16px;
   text-align: center;
-  font-size: 13px;
+  font-size: 12px;
+  color: #999999;
 }
 
-.login-footer span {
-  color: var(--accent-color);
-  font-weight: 600;
-}
-
-.forgot-password {
-  margin-top: 8px;
-  opacity: 0.7;
+/* Responsive */
+@media (min-width: 768px) {
+  .login-container {
+    max-width: 420px;
+    margin: 0 auto;
+    border-left: 1px solid #eee;
+    border-right: 1px solid #eee;
+  }
 }
