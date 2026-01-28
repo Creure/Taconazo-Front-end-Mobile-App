@@ -1,0 +1,192 @@
+/* =========================
+   THEME VARIABLES
+   ========================= */
+
+:root {
+  --bg-gradient-start: #0e0e0e;
+  --bg-gradient-end: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --input-bg: #1f1f1f;
+  --input-border: #333;
+  --accent-color: #e6007e;
+  --card-bg: transparent;
+}
+
+[data-theme="light"] {
+  --bg-gradient-start: #f7f7f7;
+  --bg-gradient-end: #ffffff;
+  --text-primary: #111111;
+  --text-secondary: rgba(0, 0, 0, 0.6);
+  --input-bg: #ffffff;
+  --input-border: #ddd;
+  --accent-color: #e6007e;
+  --card-bg: transparent;
+}
+
+/* =========================
+   LOGIN LAYOUT
+   ========================= */
+
+.login-container {
+  min-height: 100vh;
+  background: linear-gradient(
+    180deg,
+    var(--bg-gradient-start),
+    var(--bg-gradient-end)
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+  position: relative;
+}
+
+/* =========================
+   THEME TOGGLE BUTTON
+   ========================= */
+
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: 1px solid var(--input-border);
+  border-radius: 999px;
+  padding: 8px 14px;
+  color: var(--text-primary);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-logo {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 12px;
+}
+
+.login-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--accent-color);
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* =========================
+   FORM
+   ========================= */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-input {
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.login-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.login-button {
+  margin-top: 10px;
+  background-color: var(--accent-color);
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+}
+
+/* =========================
+   DIVIDER
+   ========================= */
+
+.login-divider {
+  text-align: center;
+  margin: 28px 0 16px;
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+/* =========================
+   SOCIAL LOGIN
+   ========================= */
+
+.login-social {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.social-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  border: none;
+}
+
+.social-button.google {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.social-button.apple {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #333;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.login-footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.login-footer span {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.forgot-password {
+  margin-top: 8px;
+  opacity: 0.7;
+}
