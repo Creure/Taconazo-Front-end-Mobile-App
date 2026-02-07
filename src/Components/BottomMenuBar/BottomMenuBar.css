@@ -1,18 +1,41 @@
 :root {
   --safe-bottom: env(safe-area-inset-bottom);
+
+  /* light theme */
+  --menu-bg: #ffffff;
+  --menu-border: #eeeeee;
+  --menu-text: #999999;
+  --menu-icon: #999999;
+  --menu-active-bg: #e6007e;
+  --menu-active-icon: #ffffff;
+  --menu-shadow: rgba(230, 0, 126, 0.35);
+}
+
+/* auto dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --menu-bg: #111111;
+    --menu-border: rgba(255,255,255,0.08);
+    --menu-text: #aaaaaa;
+    --menu-icon: #aaaaaa;
+    --menu-active-bg: #ff2a98;
+    --menu-active-icon: #ffffff;
+    --menu-shadow: rgba(255, 42, 152, 0.45);
+  }
 }
 
 /* =========================
    Bottom Menu Bar
 ========================= */
+
 .bottom-menu-bar {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
 
-  background-color: #ffffff;
-  border-top: 1px solid #eeeeee;
+  background-color: var(--menu-bg);
+  border-top: 1px solid var(--menu-border);
 
   padding: 10px 12px;
   padding-bottom: calc(10px + var(--safe-bottom));
@@ -23,7 +46,6 @@
 
   z-index: 1000;
 
-  /* mobile behavior */
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
@@ -45,7 +67,7 @@
   gap: 4px;
   padding: 6px 8px;
 
-  color: #999999;
+  color: var(--menu-text);
   font-size: 11px;
   font-weight: 500;
   cursor: pointer;
@@ -74,14 +96,14 @@
   height: 52px;
 
   border-radius: 50%;
-  background-color: #e6007e;
+  background-color: var(--menu-active-bg);
 
   display: flex;
   align-items: center;
   justify-content: center;
 
   transform: translateY(-16px);
-  box-shadow: 0 8px 20px rgba(230, 0, 126, 0.35);
+  box-shadow: 0 8px 20px var(--menu-shadow);
 
   flex-shrink: 0;
 }
@@ -93,12 +115,12 @@
 .menu-item svg {
   width: 24px;
   height: 24px;
-  stroke: #999999;
+  stroke: var(--menu-icon);
   transition: 0.2s ease;
 }
 
 .menu-item.active svg {
-  stroke: #ffffff;
+  stroke: var(--menu-active-icon);
 }
 
 /* =========================
@@ -111,8 +133,7 @@
     margin: 0 auto;
     left: 50%;
     transform: translateX(-50%);
-    border-left: 1px solid #eeeeee;
-    border-right: 1px solid #eeeeee;
-    border-radius: 0;
+    border-left: 1px solid var(--menu-border);
+    border-right: 1px solid var(--menu-border);
   }
 }
