@@ -1,21 +1,21 @@
 import React, { useState } from "react";
-import Splash from "./screens/Splash/Splash";
-import Login from "./screens/Login/Login";
-import HomeScreen from "./screens/Home/HomeScreen";
+import { BrowserRouter } from "react-router-dom";
+import AppRouter from "./router/AppRouter";
 
-const App: React.FC = () => {
+const App = () => {
   const [showSplash, setShowSplash] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  if (showSplash) {
-    return <Splash onFinish={() => setShowSplash(false)} />;
-  }
-
-  if (!isAuthenticated) {
-    return <Login />;
-  }
-
-  return <HomeScreen />;
+  return (
+    <BrowserRouter>
+      <AppRouter
+        showSplash={showSplash}
+        isAuthenticated={isAuthenticated}
+        onSplashFinish={() => setShowSplash(false)}
+        onLoginSuccess={() => setIsAuthenticated(true)}
+      />
+    </BrowserRouter>
+  );
 };
 
 export default App;

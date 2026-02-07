@@ -1,7 +1,17 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import "./login.css";
+type LoginProps = {
+  onLoginSuccess: () => void;
+};
 
-const Login: React.FC = () => {
+const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
+  const navigate = useNavigate();
+
+  const handleLogin = () => {
+    onLoginSuccess();
+    navigate("/home", { replace: true });
+  };
   return (
     <div className="login-container">
       {/* Top image */}
@@ -27,7 +37,7 @@ const Login: React.FC = () => {
 
         {/* Social buttons */}
         <div className="login-social">
-          <button className="social-button google">
+          <button className="social-button google" onClick={handleLogin}>
             <svg width="20" height="20" viewBox="0 0 48 48">
               <path
                 fill="#EA4335"

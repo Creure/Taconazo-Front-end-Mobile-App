@@ -1,52 +1,51 @@
-import React from "react";
+import React, { useState } from "react";
 import "./BottomMenuBar.css";
+import {
+  HomeIcon,
+  CartIcon,
+  ProfileIcon,
+  ReelsIcon,
+  StoreIcon,
+} from "../Icons/icons";
 
-type MenuItem = {
-  id: string;
-  icon: string;
-  label: string;
-  onPress: () => void;
-};
+type MenuKey = "tienda" | "reels" | "cart" | "profile";
 
-interface BottomMenuBarProps {
-  leftItems: MenuItem[];
-  rightItems: MenuItem[];
-  onCenterPress: () => void;
-}
+const BottomMenuBar: React.FC = () => {
+  const [active, setActive] = useState<MenuKey>("tienda");
 
-const BottomMenuBar: React.FC<BottomMenuBarProps> = ({
-  leftItems,
-  rightItems,
-  onCenterPress,
-}) => {
+  const renderItem = (
+    key: MenuKey,
+    label: string,
+    Icon: React.FC<{ active?: boolean }>
+  ) => {
+    const isActive = active === key;
+
+    return (
+      <button
+        className={`menu-item ${isActive ? "active" : ""}`}
+        onClick={() => setActive(key)}
+      >
+        {isActive ? (
+          <div className="floating-icon">
+            <Icon active />
+          </div>
+        ) : (
+          <>
+            <Icon />
+            <span>{label}</span>
+          </>
+        )}
+      </button>
+    );
+  };
+
   return (
-    <div className="bottom-menu-container">
-      <div className="bottom-menu">
-        <div className="menu-side">
-          {leftItems.map((item) => (
-            <button key={item.id} className="menu-item" onClick={item.onPress}>
-              <img src={item.icon} alt={item.label} />
-              <span>{item.label}</span>
-            </button>
-          ))}
-        </div>
-
-        <div className="menu-center">
-          <button className="center-button" onClick={onCenterPress}>
-            +
-          </button>
-        </div>
-
-        <div className="menu-side">
-          {rightItems.map((item) => (
-            <button key={item.id} className="menu-item" onClick={item.onPress}>
-              <img src={item.icon} alt={item.label} />
-              <span>{item.label}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
+    <nav className="bottom-menu-bar">
+       {renderItem("tienda", "Tienda", StoreIcon)}
+      {renderItem("reels", "Reels", ReelsIcon)}
+      {renderItem("cart", "Carrito", CartIcon)}
+      {renderItem("profile", "Perfil", ProfileIcon)}
+    </nav>
   );
 };
 
