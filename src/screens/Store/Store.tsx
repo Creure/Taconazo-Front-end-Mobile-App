@@ -11,6 +11,13 @@ interface ProductItem {
 
 const products: ProductItem[] = [
   {
+    name: "COMBONAZO (Los 4 tacos)",
+    price: "RD$800",
+    description: "Al Pastor, Sudadero, Tinga de pollo,  Birria.",
+    image: "/product/combonazo.png",
+    discount: "-20%",
+  },
+    {
     name: "SUDADERO",
     price: "RD$200",
     description:
@@ -38,15 +45,9 @@ const products: ProductItem[] = [
     price: "RD$250",
     description:
       "Res preparada en adobo por 6 horas a cocción lenta, guacamole, salsa roja (no picante), cebolla y cilantro fresco.",
-    image: "/product/birria2.jpg",
-  },
-  {
-    name: "COMBONAZO (Los 4 tacos)",
-    price: "RD$800",
-    description: "Incluye los 4 tacos anteriores.",
     image: "/product/birria.jpg",
-    discount: "-20%",
   },
+
 ];
 
 const categories = ["🌮 Tacos", "🔥 Populares", "🥤 Bebidas", "🌯 Combos"];

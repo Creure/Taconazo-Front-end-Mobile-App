@@ -1,0 +1,141 @@
+.cart-screen {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 90px;
+}
+
+.cart-top {
+  padding-top: env(safe-area-inset-top);
+  background: white;
+  text-align: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-top h1 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.cart-content {
+  padding: 16px;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart-item {
+  display: flex;
+  background: white;
+  border-radius: 14px;
+  padding: 12px;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-item-image {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-info h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cart-item-info p {
+  font-size: 14px;
+  color: #666;
+}
+
+.cart-quantity {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  align-items: center;
+}
+
+.cart-quantity button {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: #eee;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cart-item-total {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.cart-summary {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.cart-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 16px;
+  margin-top: 12px;
+}
+
+.cart-checkout {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: white;
+  border-top: 1px solid #eee;
+}
+
+.cart-checkout button {
+  width: 100%;
+  height: 48px;
+  border-radius: 12px;
+  border: none;
+  background: #e6007e;
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 80px;
+  text-align: center;
+}
+
+.cart-empty h2 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.cart-empty p {
+  color: #777;
+}

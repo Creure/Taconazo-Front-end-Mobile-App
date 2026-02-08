@@ -1,29 +1,28 @@
-import React, { useState } from "react";
+import React from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import "./BottomMenuBar.css";
 import {
-  HomeIcon,
   CartIcon,
   ProfileIcon,
   ReelsIcon,
   StoreIcon,
 } from "../Icons/icons";
 
-type MenuKey = "tienda" | "reels" | "cart" | "profile";
-
 const BottomMenuBar: React.FC = () => {
-  const [active, setActive] = useState<MenuKey>("tienda");
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const renderItem = (
-    key: MenuKey,
+    path: string,
     label: string,
     Icon: React.FC<{ active?: boolean }>
   ) => {
-    const isActive = active === key;
+    const isActive = location.pathname === path;
 
     return (
       <button
         className={`menu-item ${isActive ? "active" : ""}`}
-        onClick={() => setActive(key)}
+        onClick={() => navigate(path)}
       >
         {isActive ? (
           <div className="floating-icon">
@@ -41,10 +40,10 @@ const BottomMenuBar: React.FC = () => {
 
   return (
     <nav className="bottom-menu-bar">
-       {renderItem("tienda", "Tienda", StoreIcon)}
-      {renderItem("reels", "Reels", ReelsIcon)}
-      {renderItem("cart", "Carrito", CartIcon)}
-      {renderItem("profile", "Perfil", ProfileIcon)}
+      {renderItem("/home", "Tienda", StoreIcon)}
+      {renderItem("/reels", "Reels", ReelsIcon)}
+      {renderItem("/cart", "Carrito", CartIcon)}
+      {renderItem("/profile", "Perfil", ProfileIcon)}
     </nav>
   );
 };

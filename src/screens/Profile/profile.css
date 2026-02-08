@@ -1,0 +1,134 @@
+.profile-screen {
+  min-height: 100vh;
+  background: var(--bg-main);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* header */
+
+.profile-header {
+  padding-top: calc(20px + var(--safe-top));
+  padding-bottom: 24px;
+  text-align: center;
+  background: var(--bg-top);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #e6007e;
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px auto;
+}
+
+.profile-header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.profile-header p {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* content */
+
+.profile-content {
+  padding: 16px;
+  padding-bottom: 120px;
+}
+
+/* sections */
+
+.profile-section {
+  background: var(--bg-card);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-soft);
+}
+
+/* items */
+
+.profile-item {
+  padding: 16px;
+  font-size: 15px;
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  cursor: pointer;
+}
+
+.profile-item:not(:last-child) {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.profile-item:active {
+  background: var(--bg-soft);
+}
+
+/* wallet */
+
+.wallet-card {
+  background: linear-gradient(135deg,#e6007e,#ff2a98);
+  color: white;
+  padding: 18px;
+  border-radius: 18px;
+  margin-bottom: 16px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wallet-card h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.wallet-card p {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* arrow */
+
+.arrow {
+  font-size: 20px;
+  opacity: 0.4;
+}
+
+/* logout */
+
+.logout-section {
+  margin-top: 8px;
+}
+
+.logout-item {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 16px;
+  border-radius: 16px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.logout-item:active {
+  background: #fecaca;
+}
