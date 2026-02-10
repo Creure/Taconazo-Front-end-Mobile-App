@@ -1,10 +1,49 @@
+/* =========================
+   THEME VARIABLES
+========================= */
+
+:root {
+  --profile-avatar-bg: #e6007e;
+  --profile-avatar-text: #ffffff;
+
+  --profile-wallet-bg: linear-gradient(135deg,#e6007e,#ff2a98);
+  --profile-wallet-text: #ffffff;
+
+  --profile-logout-bg: #fee2e2;
+  --profile-logout-text: #b91c1c;
+  --profile-logout-active: #fecaca;
+}
+
+/* =========================
+   DARK MODE AUTO
+========================= */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --profile-avatar-bg: #ff2a98;
+    --profile-avatar-text: #ffffff;
+
+    --profile-wallet-bg: linear-gradient(135deg,#ff2a98,#ff4fb0);
+
+    --profile-logout-bg: rgba(185,28,28,0.15);
+    --profile-logout-text: #ef4444;
+    --profile-logout-active: rgba(185,28,28,0.25);
+  }
+}
+
+/* =========================
+   SCREEN
+========================= */
+
 .profile-screen {
   min-height: 100vh;
   background: var(--bg-main);
   font-family: system-ui, -apple-system, sans-serif;
 }
 
-/* header */
+/* =========================
+   HEADER
+========================= */
 
 .profile-header {
   padding-top: calc(20px + var(--safe-top));
@@ -18,8 +57,8 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: #e6007e;
-  color: #fff;
+  background: var(--profile-avatar-bg);
+  color: var(--profile-avatar-text);
   font-size: 26px;
   font-weight: 700;
 
@@ -33,22 +72,27 @@
   margin: 0;
   font-size: 18px;
   font-weight: 700;
+  color: var(--text-main);
 }
 
 .profile-header p {
   margin: 4px 0 0 0;
   font-size: 13px;
-  opacity: 0.7;
+  color: var(--text-secondary);
 }
 
-/* content */
+/* =========================
+   CONTENT
+========================= */
 
 .profile-content {
   padding: 16px;
   padding-bottom: 120px;
 }
 
-/* sections */
+/* =========================
+   SECTIONS
+========================= */
 
 .profile-section {
   background: var(--bg-card);
@@ -58,12 +102,15 @@
   border: 1px solid var(--border-soft);
 }
 
-/* items */
+/* =========================
+   ITEMS
+========================= */
 
 .profile-item {
   padding: 16px;
   font-size: 15px;
   font-weight: 600;
+  color: var(--text-main);
 
   display: flex;
   align-items: center;
@@ -71,6 +118,7 @@
   gap: 12px;
 
   cursor: pointer;
+  transition: background 0.15s ease;
 }
 
 .profile-item:not(:last-child) {
@@ -81,11 +129,13 @@
   background: var(--bg-soft);
 }
 
-/* wallet */
+/* =========================
+   WALLET
+========================= */
 
 .wallet-card {
-  background: linear-gradient(135deg,#e6007e,#ff2a98);
-  color: white;
+  background: var(--profile-wallet-bg);
+  color: var(--profile-wallet-text);
   padding: 18px;
   border-radius: 18px;
   margin-bottom: 16px;
@@ -106,29 +156,35 @@
   opacity: 0.9;
 }
 
-/* arrow */
+/* =========================
+   ARROW
+========================= */
 
 .arrow {
   font-size: 20px;
   opacity: 0.4;
+  color: var(--text-secondary);
 }
 
-/* logout */
+/* =========================
+   LOGOUT
+========================= */
 
 .logout-section {
   margin-top: 8px;
 }
 
 .logout-item {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--profile-logout-bg);
+  color: var(--profile-logout-text);
   padding: 16px;
   border-radius: 16px;
   font-weight: 700;
   text-align: center;
   cursor: pointer;
+  transition: background 0.15s ease;
 }
 
 .logout-item:active {
-  background: #fecaca;
+  background: var(--profile-logout-active);
 }

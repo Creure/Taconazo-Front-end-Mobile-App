@@ -5,7 +5,8 @@ import StoreScreen from "../screens/Store/Store";
 import MainLayout from "../Components/layouts/MainLayout";
 import ProfileScreen from "../screens/Profile/Profile";
 import CartScreen from "../screens/Cart/Cart";
-import ReelsScreen from "../screens/Reels/Reels";
+import UpdatesScreen from "../screens/updates/updates";
+import NotificationsScreen from "../screens/Store/SubScreen/Notifications/Notifications";
 
 interface AppRouterProps {
   isAuthenticated: boolean;
@@ -20,39 +21,49 @@ const AppRouter: React.FC<AppRouterProps> = ({
   onSplashFinish,
   showSplash,
 }) => {
+  // Splash screen flow
   if (showSplash) {
     return <Splash onFinish={onSplashFinish} />;
   }
 
   return (
     <Routes>
-
-      {/* Public */}
+      {/* Public route */}
       <Route
         path="/login"
         element={
-          isAuthenticated
-            ? <Navigate to="/home" replace />
-            : <Login onLoginSuccess={onLoginSuccess} />
+          isAuthenticated ? (
+            <Navigate to="/home" replace />
+          ) : (
+            <Login onLoginSuccess={onLoginSuccess} />
+          )
         }
       />
 
-      {/* Protected Layout */}
+      {/* Protected routes inside layout */}
       <Route
         element={
-          isAuthenticated
-            ? <MainLayout />
-            : <Navigate to="/login" replace />
+          isAuthenticated ? (
+            <MainLayout />
+          ) : (
+            <Navigate to="/login" replace />
+          )
         }
       >
-        <Route index element={<StoreScreen />} />
+        {/* Store */}
+        <Route index element={<Navigate to="/home" replace />} />
         <Route path="/home" element={<StoreScreen />} />
-        <Route path="/reels" element={<ReelsScreen />} />
+
+        {/* SubScreens */}
+        <Route path="/notifications" element={<NotificationsScreen />} />
+
+        {/* Main sections */}
+        <Route path="/updates" element={<UpdatesScreen />} />
         <Route path="/cart" element={<CartScreen />} />
         <Route path="/profile" element={<ProfileScreen />} />
       </Route>
 
-      {/* Fallback */}
+      {/* Fallback route */}
       <Route
         path="*"
         element={
@@ -62,7 +73,6 @@ const AppRouter: React.FC<AppRouterProps> = ({
           />
         }
       />
-
     </Routes>
   );
 };

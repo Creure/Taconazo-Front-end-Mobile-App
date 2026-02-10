@@ -1,15 +1,42 @@
 /* =========================
+   THEME VARIABLES
+========================= */
+
+:root {
+  --bg-color: #ffffff;
+  --card-color: #ffffff;
+  --text-primary: #111111;
+  --text-secondary: #666666;
+  --footer-text: #999999;
+  --border-soft: #eeeeee;
+  --google-border: #dddddd;
+  --shadow-logo: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* AUTO DARK MODE */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f1115;
+    --card-color: #171a21;
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --footer-text: #6b7280;
+    --border-soft: #2a2f3a;
+    --google-border: #2a2f3a;
+    --shadow-logo: 0 10px 25px rgba(0,0,0,0.6);
+  }
+}
+
+/* =========================
    Base layout
 ========================= */
 
 .login-container {
   min-height: 100dvh;
-  background-color: #ffffff;
+  background-color: var(--bg-color);
   display: flex;
   flex-direction: column;
   font-family: system-ui, -apple-system, BlinkMacSystemFont;
-
-  /* Safe area support */
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
 }
@@ -22,7 +49,7 @@
   position: relative;
   width: 100%;
   height: min(40vh, 320px);
-  overflow: visible; /* ✅ CLAVE: permite que el logo salga */
+  overflow: visible;
 }
 
 .login-image {
@@ -47,9 +74,9 @@
   width: clamp(64px, 18vw, 80px);
   height: clamp(64px, 18vw, 80px);
   border-radius: 18px;
-  background-color: #ffffff;
+  background-color: var(--card-color);
   padding: 10px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-logo);
 }
 
 /* =========================
@@ -65,12 +92,12 @@
   font-size: clamp(22px, 5vw, 28px);
   font-weight: 700;
   margin-bottom: 8px;
-  color: #111111;
+  color: var(--text-primary);
 }
 
 .login-subtitle {
   font-size: clamp(13px, 3.5vw, 15px);
-  color: #666666;
+  color: var(--text-secondary);
   margin-bottom: 28px;
 }
 
@@ -99,9 +126,9 @@
 
 /* Google */
 .social-button.google {
-  background-color: #ffffff;
-  color: #000000;
-  border: 1px solid #dddddd;
+  background-color: var(--card-color);
+  color: var(--text-primary);
+  border: 1px solid var(--google-border);
 }
 
 /* Facebook */
@@ -111,7 +138,7 @@
 }
 
 /* =========================
-   Footer (SAFE AREA BOTTOM)
+   Footer
 ========================= */
 
 .login-footer {
@@ -120,7 +147,7 @@
     calc(16px + env(safe-area-inset-bottom));
   text-align: center;
   font-size: 12px;
-  color: #999999;
+  color: var(--footer-text);
 }
 
 /* =========================
@@ -131,8 +158,8 @@
   .login-container {
     max-width: 420px;
     margin: 0 auto;
-    border-left: 1px solid #eee;
-    border-right: 1px solid #eee;
+    border-left: 1px solid var(--border-soft);
+    border-right: 1px solid var(--border-soft);
   }
 }
 

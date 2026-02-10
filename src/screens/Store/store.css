@@ -387,3 +387,79 @@ body {
     font-size: 12px;
   }
 }
+/* ===== CATEGORY FILTERS PROFESSIONAL ===== */
+
+.category-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 0;
+}
+
+.category-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.category-pill {
+  border: none;
+  outline: none;
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+
+  /* remove click highlight */
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  transition: all 0.2s ease;
+}
+
+/* remove focus shadow */
+.category-pill:focus,
+.category-pill:active {
+  outline: none;
+  box-shadow: none;
+}
+
+/* hover subtle professional */
+.category-pill:hover {
+  transform: translateY(-1px);
+}
+
+/* ===== SELECTED STATE PRO ===== */
+
+.category-pill.active {
+  background: var(--logo-color);
+  color: #ffffff;
+  font-weight: 600;
+  transform: scale(1.03);
+}
+
+/* small professional glow */
+.category-pill.active:hover {
+  transform: scale(1.05);
+}
+
+/* ===== LIGHT MODE COLORS ===== */
+
+:root {
+  --pill-bg: #f3f4f6;
+  --pill-text: #374151;
+  --logo-color: #ff2e2e;
+}
+
+/* ===== DARK MODE ===== */
+
+.dark {
+  --pill-bg: #1f2937;
+  --pill-text: #e5e7eb;
+}

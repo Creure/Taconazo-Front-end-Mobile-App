@@ -4,7 +4,7 @@ import "./BottomMenuBar.css";
 import {
   CartIcon,
   ProfileIcon,
-  ReelsIcon,
+  NewsIcon,
   StoreIcon,
 } from "../Icons/icons";
 
@@ -41,10 +41,11 @@ const BottomMenuBar: React.FC = () => {
   return (
     <nav className="bottom-menu-bar">
       {renderItem("/home", "Tienda", StoreIcon)}
-      {renderItem("/reels", "Reels", ReelsIcon)}
       {renderItem("/cart", "Carrito", CartIcon)}
+      {renderItem("/updates", "Novedades", NewsIcon)}
       {renderItem("/profile", "Perfil", ProfileIcon)}
     </nav>
+
   );
 };
 
