@@ -189,14 +189,7 @@ const StoreScreen: React.FC = () => {
           ))}
         </section>
 
-        <div className="subscreen-back-wrapper">
-          <button
-            className="subscreen-back-btn"
-            onClick={goBack}
-          >
-            Volver
-          </button>
-        </div>
+        
       </div>
     </div>
   );
