@@ -1,0 +1,228 @@
+/* ===================================
+   GLOBAL THEME VARIABLES
+=================================== */
+
+:root {
+
+  --logo-color: #e53935;
+
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --soft: #f1f2f4;
+
+  --text-primary: #111111;
+  --text-secondary: #6b7280;
+
+  --border: #e5e7eb;
+
+  --shadow-soft: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+
+/* AUTO DARK MODE (system) */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+
+    --bg: #0f1115;
+    --card: #171a21;
+    --soft: #20232b;
+
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+
+    --border: #2a2f3a;
+
+    --shadow-soft: 0 4px 16px rgba(0,0,0,0.4);
+  }
+}
+
+
+/* MANUAL DARK MODE (PRO GLOBAL THEMES) */
+
+[data-theme="dark"] {
+
+  --bg: #0f1115;
+  --card: #171a21;
+  --soft: #20232b;
+
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+
+  --border: #2a2f3a;
+
+  --shadow-soft: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+
+/* ===================================
+   SCREEN
+=================================== */
+
+.address-screen {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text-primary);
+  padding: 18px;
+}
+
+
+/* ===================================
+   HEADER
+=================================== */
+
+.address-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.address-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.add-address-btn {
+  border: none;
+  background: var(--logo-color);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.add-address-btn:focus {
+  outline: none;
+}
+
+
+/* ===================================
+   LIST
+=================================== */
+
+.address-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+/* ===================================
+   CARD
+=================================== */
+
+.address-card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s ease;
+}
+
+.address-card:active {
+  transform: scale(0.98);
+}
+
+.address-card.primary {
+  border-left: 4px solid var(--logo-color);
+}
+
+
+/* ===================================
+   LEFT
+=================================== */
+
+.address-left {
+  max-width: 70%;
+}
+
+.address-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--logo-color);
+  margin-bottom: 4px;
+}
+
+.address-text {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.address-reference {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+
+/* ===================================
+   RIGHT
+=================================== */
+
+.address-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.primary-badge {
+  background: var(--soft);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+/* ===================================
+   ACTIONS
+=================================== */
+
+.address-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn {
+  border: none;
+  background: var(--soft);
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-primary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.delete-btn {
+  border: none;
+  background: #ffebee;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #d32f2f;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.edit-btn:focus,
+.delete-btn:focus {
+  outline: none;
+}
+
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media (min-width: 768px) {
+  .address-screen {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,164 @@
+:root {
+  --logo-color: #e53935;
+
+  --bg-main: #f6f7f9;
+  --bg-card: rgba(255,255,255,0.7);
+  --bg-soft: #f1f2f4;
+
+  --text-primary: #111;
+  --text-secondary: #6b7280;
+
+  --border-color: #e5e7eb;
+
+  --blur-bg: blur(16px);
+  --shadow-soft: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-main: #0f1115;
+    --bg-card: rgba(23,26,33,0.7);
+    --bg-soft: #20232b;
+
+    --text-primary: #fff;
+    --text-secondary: #9ca3af;
+
+    --border-color: #2a2f3a;
+
+    --shadow-soft: 0 8px 25px rgba(0,0,0,0.4);
+  }
+}
+
+.pi-container {
+  min-height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-primary);
+}
+
+/* HEADER */
+
+.pi-header {
+  text-align: center;
+  padding: 32px 20px 18px;
+}
+
+.pi-avatar-wrapper {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto 14px;
+}
+
+.pi-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 26px;
+  background: var(--logo-color);
+  color: white;
+  font-size: 38px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.pi-avatar-edit {
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  background: var(--bg-soft);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: var(--logo-color);
+  cursor: pointer;
+}
+
+.pi-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.pi-header p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* CONTENT */
+
+.pi-content {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* CARD */
+
+.pi-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: var(--blur-bg);
+  background: var(--bg-card);
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s ease;
+}
+
+.pi-card:active {
+  transform: scale(0.97);
+}
+
+.pi-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pi-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.pi-value {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pi-input {
+  border: none;
+  background: var(--bg-soft);
+  padding: 10px;
+  border-radius: 10px;
+  color: var(--text-primary);
+}
+
+.pi-input:focus {
+  outline: none;
+}
+
+/* BUTTONS */
+
+.pi-edit-btn {
+  background: var(--bg-soft);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--logo-color);
+  cursor: pointer;
+}
+
+.pi-save-btn {
+  background: var(--logo-color);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: white;
+  cursor: pointer;
+}

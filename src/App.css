@@ -4,6 +4,51 @@ body,
   padding-top: env(safe-area-inset-top);
 }
 
+/* =========================
+   GLOBAL RESET INTERACTIONS
+   ========================= */
+
+/* remove mobile tap highlight */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* remove focus outline + shadows */
+*:focus,
+*:active,
+*:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* remove button default styles */
+button {
+  outline: none;
+  box-shadow: none;
+}
+
+button:focus,
+button:active {
+  outline: none;
+  box-shadow: none;
+}
+
+/* remove input focus glow */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* prevent text selection highlight */
+::selection {
+  background: transparent;
+}
+
+/* =========================
+   APP DEFAULT STYLES
+   ========================= */
 
 .App {
   text-align: center;
@@ -34,6 +79,8 @@ body,
 .App-link {
   color: #61dafb;
 }
+
+/* animation */
 
 @keyframes App-logo-spin {
   from {

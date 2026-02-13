@@ -1,0 +1,90 @@
+/* =========================
+   LEGAL SCREEN ULTRA PRO
+========================= */
+
+.legal-screen {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text-primary);
+  padding: 18px;
+}
+
+/* HEADER */
+
+.legal-header {
+  margin-bottom: 18px;
+}
+
+.legal-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.legal-header p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* LIST */
+
+.legal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* CARD */
+
+.legal-card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: transform 0.15s ease, border 0.15s ease;
+}
+
+.legal-card:active {
+  transform: scale(0.97);
+}
+
+.legal-card.open {
+  border-left: 4px solid var(--logo-color);
+}
+
+/* CARD HEADER */
+
+.legal-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ARROW */
+
+.legal-arrow {
+  font-size: 18px;
+  color: var(--logo-color);
+}
+
+/* CONTENT */
+
+.legal-content {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* DESKTOP */
+
+@media (min-width: 768px) {
+  .legal-screen {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
